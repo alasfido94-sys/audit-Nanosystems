@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NanoSystems x BHY Phone: Rapport Diagnostique Interne</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-blue: #00f3ff;
+            --neon-purple: #9d00ff;
+            --dark-bg: #0a0a0f;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --success-green: #00ff88;
+            --warning-orange: #ffaa00;
+            --alert-red: #ff4444;
+            --text-main: #e0e0e0;
+            --text-muted: #aaa;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-main);
+            line-height: 1.8;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Watermark & DNA Animation */
+        .watermark-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .watermark-logo {
+            width: 80vmin;
+            max-width: 900px;
+            opacity: 0.03;
+            filter: drop-shadow(0 0 30px var(--neon-blue));
+            animation: pulseGlow 8s infinite alternate ease-in-out;
+        }
+
+        .dna-line {
+            position: absolute;
+            background: linear-gradient(90deg, transparent, var(--neon-purple), transparent);
+            height: 1px;
+            width: 150%;
+            opacity: 0.1;
+            transform-origin: center;
+        }
+
+        .dna-1 { top: 20%; transform: rotate(-15deg); animation: drift 20s linear infinite; }
+        .dna-2 { top: 50%; width: 200%; background: linear-gradient(90deg, transparent, var(--neon-blue), transparent); animation: drift 25s linear infinite reverse; }
+        .dna-3 { top: 80%; transform: rotate(10deg); animation: drift 18s linear infinite; }
+
+        @keyframes pulseGlow {
+            0% { opacity: 0.02; filter: drop-shadow(0 0 20px var(--neon-blue)); transform: scale(0.98); }
+            100% { opacity: 0.05; filter: drop-shadow(0 0 50px var(--neon-purple)); transform: scale(1.02); }
+        }
+        @keyframes drift {
+            0% { transform: translateX(-20%) rotate(auto); }
+            100% { transform: translateX(20%) rotate(auto); }
+        }
+
+        /* Typography & Highlights */
+        h1, h2, h3, h4 {
+            font-weight: 900;
+            line-height: 1.3;
+            margin-bottom: 20px;
+        }
+        
+        .highlight-blue { color: var(--neon-blue); text-shadow: 0 0 15px rgba(0, 243, 255, 0.4); }
+        .highlight-purple { color: var(--neon-purple); text-shadow: 0 0 15px rgba(157, 0, 255, 0.4); }
+        .highlight-green { color: var(--success-green); text-shadow: 0 0 15px rgba(0, 255, 136, 0.4); }
+        .highlight-orange { color: var(--warning-orange); text-shadow: 0 0 15px rgba(255, 170, 0, 0.4); }
+        .eng-text { font-family: monospace; font-size: 0.9em; letter-spacing: 0.5px; }
+
+        /* Scrollytelling Sections */
+        .section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 60px 20px;
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Glassmorphism Cards */
+        .glass-panel {
+            background: rgba(15, 15, 20, 0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-top: 1px solid rgba(0, 243, 255, 0.2);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 20px 0;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8), inset 0 0 20px rgba(0, 243, 255, 0.02);
+            transform: translateY(40px);
+            opacity: 0;
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-panel.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Content Blocks */
+        .bilingual-block {
+            margin-bottom: 30px;
+        }
+        
+        .fr-text {
+            font-size: 0.9em;
+            color: var(--text-muted);
+            border-left: 2px solid rgba(255,255,255,0.1);
+            padding-left: 15px;
+            margin-bottom: 10px;
+            dir: ltr;
+            text-align: left;
+        }
+
+        .ar-metaphor {
+            font-size: 1.1em;
+            color: var(--text-main);
+            padding: 15px;
+            background: linear-gradient(90deg, transparent, rgba(0, 243, 255, 0.05));
+            border-right: 3px solid var(--neon-blue);
+            border-radius: 4px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        /* Data Visualization Modules */
+        .tech-module {
+            background: rgba(0,0,0,0.6);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tech-module::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 4px; height: 100%;
+            background: var(--neon-blue);
+        }
+
+        .hook-next {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            background: rgba(157, 0, 255, 0.05);
+            border: 1px dashed rgba(157, 0, 255, 0.3);
+            border-radius: 10px;
+            font-weight: 900;
+            color: var(--neon-purple);
+            animation: gentlePulse 3s infinite;
+        }
+
+        @keyframes gentlePulse {
+            0%, 100% { box-shadow: 0 0 0 rgba(157, 0, 255, 0); }
+            50% { box-shadow: 0 0 15px rgba(157, 0, 255, 0.2); }
+        }
+
+        .sys-badge {
+            display: inline-block;
+            background: rgba(255,0,0,0.1);
+            border: 1px solid red;
+            color: #ff4444;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+        /* Typography Fixes */
+        .nano-tech-label {
+            display: inline-block;
+            font-family: monospace;
+            background: rgba(0, 243, 255, 0.1);
+            color: var(--neon-blue);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            margin: 0 5px;
+        }
+
+        /* Buttons */
+        .btn-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .btn-action {
+            display: block;
+            text-align: center;
+            background: transparent;
+            color: #fff;
+            border: 1px solid;
+            padding: 20px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 900;
+            font-size: 1.2em;
+            transition: all 0.3s ease;
+        }
+
+        .btn-growth { 
+            border-color: var(--neon-blue); 
+            background: rgba(0, 243, 255, 0.05);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.15);
+        }
+
+        .btn-growth:hover { background: var(--neon-blue); color: #000; box-shadow: 0 0 40px rgba(0, 243, 255, 0.4); transform: translateY(-3px); }
+
+        /* Specific Metaphor Colors */
+        .metaphor-ocean { border-right-color: var(--neon-blue); background: linear-gradient(90deg, transparent, rgba(0, 243, 255, 0.05)); }
+        .metaphor-radar { border-right-color: var(--success-green); background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.05)); }
+        .metaphor-magnet { border-right-color: var(--neon-purple); background: linear-gradient(90deg, transparent, rgba(157, 0, 255, 0.05)); }
+        .metaphor-fire { border-right-color: var(--alert-red); background: linear-gradient(90deg, transparent, rgba(255, 68, 68, 0.05)); }
+
+        @media (max-width: 600px) {
+            .glass-panel { padding: 25px; }
+            h1 { font-size: 1.8em; }
+            h2 { font-size: 1.4em; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Background / DNA -->
+    <div class="watermark-container">
+        <img src="../logo.png" alt="NanoSystems Logo" class="watermark-logo">
+        <div class="dna-line dna-1"></div>
+        <div class="dna-line dna-2"></div>
+        <div class="dna-line dna-3"></div>
+    </div>
+
+    <!-- ENTRY: Header -->
+    <section class="section">
+        <div class="glass-panel sys-header reveal-elem">
+            <span class="sys-badge">CONFIDENTIAL / INTERNAL / TIER 1</span>
+            <p class="eng-text" style="color: var(--neon-blue); margin-bottom: 10px;">SMI DIAGNOSTIC PROTOCOL v4.0</p>
+            <h1>Rapport Diagnostique <span class="highlight-purple">Interne</span></h1>
+            <h3 style="color: #666;">CIBLE: <span style="color: #fff;">BHY_PHONE__DJERBA_HQ</span></h3>
+            
+            <div style="height: 1px; background: linear-gradient(90deg, transparent, var(--neon-purple), transparent); margin: 40px 0; opacity: 0.5;"></div>
+            
+            <div class="bilingual-block">
+                <p class="fr-text">Les agences traditionnelles vous vendent des métriques de vanité. Chez NanoSystems, nous analysons la physiologie de l'Économie de l'Attention et la Conversion Réelle. Ce document expose les failles invisibles de votre marché.</p>
+                <p class="ar-metaphor metaphor-ocean">أغلب الناس تتخيل التسويق كيما "تفريشا في السوق" (نحط سلعتي ونستنى شكون يتعدى). في العالم الرقمي، إذا تفرش سلعتك في بلاصة ما فيهاش ضو، مستحيل يراوك. اللايكات والبارطاج هي مجرد "حس" في السوق، أما الباز الحقيقي (Conversion) هو كيفاش تصطاد الكليون اللّي جاي يلوج عليك بالذمة.</p>
+            </div>
+            
+            <div class="hook-next">
+                كيفاش المنافسين متاعك قاعدين يسرقو في الضو؟ ⇓<br>
+                <span style="font-size: 0.6em; font-family: monospace; color: #888;">INITIALISATION DU SCAN ALGORITHMIQUE...</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODULE 1: The Hook Mechanic & Facebook Ads -->
+    <section class="section">
+        <div class="glass-panel reveal-elem">
+            <h2 class="highlight-blue">MODULE 01: La Matrice de l'Attention (Meta Ads)</h2>
+            <p class="eng-text" style="margin-bottom: 20px; color: #888;">[ FACEBOOK_ALGORITHM_DECODED ]</p>
+            
+            <div class="bilingual-block">
+                <p class="fr-text">Le "Boost Post" classique est une stratégie de l'espoir. Les leaders du marché (le Top 2 local) déploient des campagnes actives basées sur la Rétention (Dwell Time). Ils ne paient pas pour être vus, ils forcent l'algorithme à les montrer gratuitement en captivant l'utilisateur dès les 3 premières secondes.</p>
+                <p class="ar-metaphor metaphor-ocean">ميتا (فيسبوك) هي عبارة على "بحر"، والإعلام العادي (Boost) كيما اللّي يرمي شبكة مقطعة ويستنى في الحوت. المنافسين الصحاح قاعدين يستعملو في <span class="nano-tech-label">Micro-Hooks</span>... يعني يرميو "طُعم" مسموم يوقف الكليون في أول 3 ثواني من التصفح. الخوارزمية (الآلة) كي تشوف العبد وقّف صبعو (Dwell Time)، تفهم اللّي المحتوى قوي، فتولّي ترخّصلهم في سوم الإعلان (CPM) وتعطيهم وصول مجاني. في المقابل، إنت تدفع الدوبل باش توصل لنفس العباد.</p>
+            </div>
+
+            <div class="tech-module">
+                <h4 style="color: var(--neon-blue);">NanoSystems Solution : L'Ingénierie du Crochet</h4>
+                <p style="font-size: 0.9em; color: #ccc;">نحنا ما نصنعوش "ببليسيتي". نحنا نصممو "فخ بصري" يجبرين الدماغ البشري باش يحبس الـ Scroll. هكاكة نلعبو بقوانين اللعبة، ونسرقو الانتباه من المنافس بأقل تكلفة.</p>
+            </div>
+
+            <div class="hook-next" style="border-color: var(--success-green); color: var(--success-green); background: rgba(0, 255, 136, 0.05);">
+                أما الانتباه ما يكفيش. وين يمشيو العباد كي يتكسر تليفونهم بالحق؟ ⇓<br>
+                <span style="font-size: 0.6em; font-family: monospace; color: #888;">ANALYSE DU TRAFIC D'URGENCE...</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODULE 2: The Google "High Intent" Funnel -->
+    <section class="section">
+        <div class="glass-panel reveal-elem">
+            <h2 class="highlight-green">MODULE 02: Le Radar d'Intention (Google Maps)</h2>
+            <p class="eng-text" style="margin-bottom: 20px; color: #888;">[ LOCAL_SEO_SEARCH_MATRIX ]</p>
+            
+            <div class="bilingual-block">
+                <p class="fr-text">Le trafic "High-Intent" est sacré. Quand l'écran d'un client se brise, l'urgence l'éloigne des réseaux sociaux. Il ouvre Google Maps. Actuellement, être absent du Top 3 organique (Local Pack) équivaut à céder 80% des clients prêts à l'achat immédiat à vos concurrents.</p>
+                <p class="ar-metaphor metaphor-radar">تخيل عبد تليفونو طاح وتكسر توّا في ميدون. العبد هذا ما يمشيش يلوّج في الفيسبوك شكون يصلّح... هذا عبد مزروب وطايح بيه، باش يحل "ڨوڨل مابس" (Google Maps) ويكتب: Réparation iPhone Djerba. ڨوڨل باش تعطيه 3 حوانت قراب (Top 3). إذا إنت ترتيبك الخامس أو ماكش موجود جملة، راك حرفياً قاعد "تطرد" في كليون هاز فلوسو في يدو وجاي يشري من عندك. هذا ترافيك مبني على "النية الصافية" (High-Intent)، ماهوش ترافيك فضولي كيما متع الفيسبوك.</p>
+            </div>
+
+            <div class="tech-module" style="border-left-color: var(--success-green);">
+                <h4 style="color: var(--success-green);">NanoSystems Protocol : Le Piège Organique</h4>
+                <p style="font-size: 0.9em; color: #ccc;">بروتوكول <span class="nano-tech-label">GMB Omnipresence</span> يزرع الكلمات المفتاحية (SEO Local) في الخريطة متاعك. نردّوك "الصيدلية متع التاليفونات اللّي تشعل بالأخضر" في ڨوڨل. كل ما واحد يحب يشري ولا يصلّح، ڨوڨل تجيبو ليك إنت لول.</p>
+            </div>
+
+            <div class="hook-next" style="border-color: var(--neon-purple); color: var(--neon-purple); background: rgba(157, 0, 255, 0.05);">
+                هذا بالنسبة للي حاجتو بيك. أما كيفاش نصنعو الحاجة من عدم عند الشباب؟ ⇓<br>
+                <span style="font-size: 0.6em; font-family: monospace; color: #888;">SCAN DE L'ÉCOSYSTÈME VIRAL (TIKTOK/IG)...</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODULE 3: TikTok & Instagram Reality -->
+    <section class="section">
+        <div class="glass-panel reveal-elem">
+            <h2 class="highlight-purple">MODULE 03: Le Syndrôme du Catalogue (TikTok & Reels)</h2>
+            <p class="eng-text" style="margin-bottom: 20px; color: #888;">[ SHORT_VIDEO_SUPREMACY ]</p>
+            
+            <div class="bilingual-block">
+                <p class="fr-text">Le consommateur moderne a développé une cécité aux images de produits statiques. Publier une photo de téléphone avec un prix s'apparente à crier dans le désert (Shadowban organique). La guerre de l'autorité se gagne par le Storytelling et la dynamique visuelle (ASMR) sur les formats courts.</p>
+                <p class="ar-metaphor metaphor-magnet">تهبيط تصويرة تليفون ومكتوب تحتها السوم، هي كيما "الفترينة الباردة". العبد التونسي (والجربي خصوصا) شبع مالفترينات والتصاور اللّي تشبه لبعضها. في تيكتوك وريلز (TikTok/IG)، الجيل الجديد يلوّج على الـ Experience. يلوّج على صوت الـ "تغليف" (ASMR)، يلوّج على فيديو يوريه التليفون من داخل كيفاش يتصلح (Storytelling). إذا الكونتونو متاعك ما يخليش العين "تتلصق" (Magnetic Content)، الخوارزمية باش تقبرو حياً (Shadowban) وتخلي المنافسين اللّي يعملو في فيديوهات حركية يغورو على السوق.</p>
+            </div>
+
+            <div class="tech-module" style="border-left-color: var(--neon-purple);">
+                <h4 style="color: var(--neon-purple);">NanoSystems Content Factory : L'Usine Virale</h4>
+                <p style="font-size: 0.9em; color: #ccc;">نحنا ما نصوروش سلعة. نحنا نصنعو <span class="nano-tech-label">Micro-Emissions</span> (برامج صغيرة). نستعملو هندسة الصوت والتراندات باش نرّدو التصليح والبيع عملية "تنويم مغناطيسي" تخلق حاجة ملحّة عند العبد باش يزور البوتيك متاعك.</p>
+            </div>
+
+            <div class="hook-next" style="border-color: var(--alert-red); color: var(--alert-red); background: rgba(255, 68, 68, 0.05);">
+                كل هذا جميل، لكن من أين يأتي النزيف المالي الحقيقي؟ ⇓<br>
+                <span style="font-size: 0.6em; font-family: monospace; color: #888;">CALCUL DE LA TAXE DE VANITÉ...</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODULE 4: The Vanity Tax & True CPE -->
+    <section class="section">
+        <div class="glass-panel reveal-elem">
+            <h2 style="color: var(--alert-red); text-shadow: 0 0 15px rgba(255,68,68,0.4);">MODULE 04: La Taxe de Vanité (The Money Bleed)</h2>
+            <p class="eng-text" style="margin-bottom: 20px; color: #888;">[ TRUTH_MATRIX_PROFIT_GEOMETRY ]</p>
+            
+            <div class="bilingual-block">
+                <p class="fr-text">Sans écosystème connecté (Pixel de reciblage + Broad Targeting), chaque dinar investi dans le reach est une perte sèche. Les agences traditionnelles se concentrent sur le Coût Par Clic (CPC). Chez NanoSystems, nous imposons le Coût Par Engagement Qualifié (CPE). Nous orientons le Machine Learning pour traquer exclusivement les profils acheteurs.</p>
+                <p class="ar-metaphor metaphor-fire">إليكم "الحقيقة المرة" اللّي ما يقولهالك حتى حد: وقتلي تلم 1000 جام (Likes) على بوست، إنت دفعت لفيسبوك باش يوري البوست لـ 1000 عبد "ما يشريوش" (فضوليين). هذي نسميوها <span class="nano-tech-label" style="color:red;">ضريبة الغرور</span> (النفخة الكذابة). من غير نظام تتبّع (Retargeting Pixel)، الكليون اللّي يتفرج في الفترينة ويخرج، ما عادش تنجم ترجعلو. إنت قاعد تصب في الماء في رمل، وتكلفة الرسالة (Cost Per Message) باش تطلع للسماء خاطر الخوارزمية دايخة وما تعرفش شكون الشاري الحقيقي.</p>
+            </div>
+
+            <div class="tech-module" style="border-left-color: var(--alert-red);">
+                <h4 style="color: var(--alert-red);">SMI Architecture : La Matrice de Vérité (Truth Matrix)</h4>
+                <p style="font-size: 0.9em; color: #ccc;">برنامجنا يجبر الآلة (Machine Learning) على قنص الكليونات. نربطو الداتا متع ڨوڨل، بتيكتوك، بفيسبوك. ونصنعو "سحابة احتكار" دايرة بالكليون. وين يمشي يلقاك. هكاكة الميزانية متاعك تمشي حصرياً للعباد اللّي باش تجي تحط فلوسها في الكاسة (Leads > Likes).</p>
+            </div>
+            
+            <div style="height: 1px; background: linear-gradient(90deg, transparent, var(--neon-blue), transparent); margin: 50px 0; opacity: 0.5;"></div>
+            
+            <h4 style="text-align: center; color: var(--text-main); font-size: 1.8em; margin-bottom: 15px;">Le Verdict Technologique</h4>
+            <p style="text-align: center; font-size: 1.1em; color: #aaa; max-width: 700px; margin: 0 auto; line-height: 1.8;">Le marché de Djerba est saturé de tactiques amateurs. BHY Phone possède l'expertise de terrain, mais manque de l'armure algorithmique. Continuer ainsi, c'est laisser une fortune sur la table.<br><br><span dir="rtl" style="color: var(--neon-blue); font-weight: 900; font-size: 1.2em;">حان الوقت لإيقاف النزيف والانتقال من مرحلة التسويق العشوائي... إلى مرحلة "السيطرة الرقمية" المبرمجة بالمليمتر.</span></p>
+
+            <div class="btn-container">
+                <a href="#" class="btn-action btn-growth">🔥 Initialiser Le Protocol "Growth" (Solution Recommandée)</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Simple Scroll Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+
+            document.querySelectorAll('.glass-panel').forEach((el) => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
